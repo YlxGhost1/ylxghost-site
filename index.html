@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete as Ações para Desbloquear</title>
+
+<style>
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a);
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.card{
+    background:#181818;
+    width:90%;
+    max-width:420px;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 0 25px rgba(0,255,120,0.2);
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin:7px 0;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.red{ background:#ff0000; color:white; }
+.red:hover{ background:#cc0000; }
+
+.gray{
+    background:#2a2a2a;
+    color:#888;
+    cursor:not-allowed;
+}
+
+#unlock{
+    background:#333;
+    color:#777;
+    margin-top:10px;
+    cursor:not-allowed;
+}
+
+.progress-text{
+    margin-top:15px;
+    font-size:13px;
+    color:#bbb;
+}
+
+.progress{
+    height:6px;
+    background:#333;
+    border-radius:10px;
+    margin-top:6px;
+    overflow:hidden;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:#00ff88;
+    transition:0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Complete as ações para desbloquear</h2>
+
+    <div id="tasks"></div>
+
+    <div class="progress-text" id="status">Progresso 0/8</div>
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <button id="unlock" disabled>🔒 Desbloquear Link</button>
+</div>
+
+<script>
+let links = [
+"https://www.youtube.com/@YlxGhost",
+"https://youtube.com/shorts/fDcFMRPs4Ag",
+"https://youtube.com/shorts/DgCIgOaC-kU",
+"https://youtube.com/shorts/8qmoILjy6y4",
+"https://youtube.com/shorts/cl1z2wPG4Io",
+"https://youtube.com/shorts/QCuIqvsHVts",
+"https://youtube.com/shorts/n08A22fTltw",
+"https://youtube.com/shorts/3yg2s8oerbI"
+];
+
+let total = links.length;
+let done = 0;
+let tasksDiv = document.getElementById("tasks");
+
+links.forEach((link, index)=>{
+    let btn = document.createElement("button");
+    btn.className = "red";
+
+    if(index === 0){
+        btn.innerText = "🔔 Seguir no Canal";
+    } else {
+        btn.innerText = "💬 Comentar no Short " + index;
+    }
+
+    btn.onclick = function(){
+        window.open(link,"_blank");
+        completar(btn);
+    };
+
+    tasksDiv.appendChild(btn);
+});
+
+function completar(botao){
+    if(!botao.disabled){
+        botao.disabled = true;
+        botao.className = "gray";
+        done++;
+        atualizar();
+    }
+}
+
+function atualizar(){
+    document.getElementById("status").innerText =
+        "Progresso " + done + "/" + total;
+
+    document.getElementById("bar").style.width =
+        (done/total)*100 + "%";
+
+    if(done === total){
+        let unlock = document.getElementById("unlock");
+        unlock.disabled = false;
+        unlock.style.background = "#00ff88";
+        unlock.style.color = "black";
+        unlock.style.cursor = "pointer";
+        unlock.onclick = function(){
+            window.location.href = "COLOQUE_AQUI_SEU_LINK_FINAL";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
